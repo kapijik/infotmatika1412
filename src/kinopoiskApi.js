@@ -33,6 +33,6 @@ export const kinopoiskApi = {
 
   getMovieTrailers: async (filmId) => {
     const response = await $api.get(`/v2.2/films/${filmId}/videos`);
-    return response.data.items; 
+    return response.data.items || [];
   }
 };

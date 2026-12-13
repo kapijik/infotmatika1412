@@ -74,6 +74,7 @@ function renderMovies(movieData) {
   }
 
   movieGrid.innerHTML = '';
+  app.querySelectorAll(':scope > p').forEach((node) => node.remove());
 
   const films = movieData.items || movieData.films || movieData;
 
@@ -105,11 +106,18 @@ function renderMovies(movieData) {
       const filmId = e.target.dataset.id;
       try {
         const trailers = await kinopoiskApi.getMovieTrailers(filmId);
-        const youTubeTrailer = trailers.find(t => t.site === 'YOUTUBE');
-        if (youTubeTrailer) {
-          window.open(`https://www.youtube.com/watch?v=${youTubeTrailer.url}`, '_blank');
+        const list = Array.isArray(trailers) ? trailers : [];
+        const picked = list.find((t) => t.site === 'YOUTUBE') || list.find((t) => t.url);
+        const rawUrl = picked ? String(picked.url || '') : '';
+        const url = rawUrl.startsWith('http')
+          ? rawUrl
+          : picked?.site === 'YOUTUBE' && rawUrl
+            ? `https://www.youtube.com/watch?v=${rawUrl}`
+            : '';
+        if (url) {
+          window.open(url, '_blank', 'noopener');
         } else {
-          alert('Трейлер не найден на YouTube');
+          alert('Трейлер не найден');
         }
       } catch (error) {
         console.error('Ошибка загрузки трейлера', error);
