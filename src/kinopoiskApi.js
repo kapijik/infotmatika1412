@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_KEY = 'b399bbc2-3b1b-4344-8187-65405db4f31e';
+const API_KEY = import.meta.env.DEV ? import.meta.env.VITE_KINOPOISK_API_KEY : undefined;
 const BASE_URL = 'https://kinopoiskapiunofficial.tech/api';
 
 const $api = axios.create({
